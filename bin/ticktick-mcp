@@ -1,0 +1,35 @@
+#!/bin/sh
+# TickTick MCP bridge for Kimi Work: stdio <-> official TickTick remote MCP server.
+#
+# Auth (two options):
+#   1) API token (recommended): create one in the TickTick web app
+#      (avatar > Settings > Account & Security > API Token) and save it,
+#      as the only content, into ~/.ticktick-token
+#   2) OAuth: if the token file is absent, mcp-remote starts an interactive
+#      OAuth flow and prints an authorization URL.
+set -u
+
+SERVER_URL="https://mcp.ticktick.com"
+TOKEN_FILE="${TICKTICK_TOKEN_FILE:-$HOME/.ticktick-token}"
+
+NPX="$(command -v npx 2>/dev/null || true)"
+if [ -z "$NPX" ]; then
+  for cand in \
+    "$HOME/Library/Application Support/kimi-desktop/daimon-share/daimon/command-process-owner/bin/npx" \
+    "$HOME/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/python/bin/npx"; do
+    if [ -x "$cand" ]; then NPX="$cand"; break; fi
+  done
+fi
+if [ -z "$NPX" ]; then
+  echo "ticktick-mcp: npx not found; install Node.js or the Kimi runtime toolchain" >&2
+  exit 127
+fi
+
+if [ -s "$TOKEN_FILE" ]; then
+  TOKEN="$(tr -d '[:space:]' < "$TOKEN_FILE")"
+  exec "$NPX" -y mcp-remote "$SERVER_URL" --header "Authorization: Bearer $TOKEN"
+fi
+
+echo "ticktick-mcp: no API token at $TOKEN_FILE; falling back to OAuth." >&2
+echo "ticktick-mcp: open the authorization URL that appears below in your browser." >&2
+exec "$NPX" -y mcp-remote "$SERVER_URL"

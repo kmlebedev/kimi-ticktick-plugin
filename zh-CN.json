@@ -1,0 +1,18 @@
+{
+  "displayName": "TickTick",
+  "shortDescription": "TickTick task manager integration: query, create and complete tasks, manage lists, habits and focus records",
+  "longDescription": "Connects Kimi to your TickTick account via the official remote MCP server (https://mcp.ticktick.com). Ask in natural language to review today's tasks, create tasks with dates and priorities, complete or update tasks, organize lists and sections, track habits and focus records, and check countdowns. Requires a TickTick API token (Settings > Account & Security > API Token in the TickTick web app), configured as the TICKTICK_TOKEN environment variable after installation.",
+  "developerName": "Local developer",
+  "tryPrompts": [
+    "What tasks do I have today?",
+    "Create a task: Prepare meeting materials tomorrow at 3 PM, high priority",
+    "Mark \"Buy milk\" as completed",
+    "List all my habits"
+  ],
+  "mcpOverrides": {
+    "ticktick": {
+      "displayName": "TickTick",
+      "description": "TickTick task manager integration: query, create and complete tasks, manage lists, habits and focus records"
+    }
+  }
+}

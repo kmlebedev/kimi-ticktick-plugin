@@ -1,0 +1,54 @@
+{
+  "$schema": "https://catalog.msh.team/misc/kimi.plugin.schema.json",
+  "name": "ticktick",
+  "version": "0.1.0",
+  "description": "Manage TickTick tasks, lists, habits, focus records and countdowns through the official TickTick MCP server",
+  "keywords": [
+    "ticktick",
+    "tasks",
+    "todo",
+    "habits",
+    "focus",
+    "productivity"
+  ],
+  "author": "kmlebedev",
+  "license": "MIT",
+  "homepage": "https://github.com/kmlebedev/kimi-ticktick-plugin",
+  "skillInstructions": "",
+  "interface": {
+    "displayName": "TickTick",
+    "shortDescription": "TickTick task manager integration: query, create and complete tasks, manage lists, habits and focus records",
+    "longDescription": "Connects Kimi to your TickTick account via the official remote MCP server (https://mcp.ticktick.com). Ask in natural language to review today's tasks, create tasks with dates and priorities, complete or update tasks, organize lists and sections, track habits and focus records, and check countdowns. Authentication: save your TickTick API token (TickTick web app > avatar > Settings > Account & Security > API Token) into the file ~/.ticktick-token — or skip the file and complete a one-time OAuth sign-in in the browser on first use.",
+    "developerName": "kmlebedev",
+    "websiteURL": "https://ticktick.com",
+    "iconUrl": "https://d107mjio2rjf74.cloudfront.net/web/static/img/apple-touch-icon.png",
+    "category": "PRODUCTIVITY",
+    "defaultLocale": "en-US",
+    "locales": "./locales/",
+    "tryPrompts": [
+      "What tasks do I have today?",
+      "Create a task: Prepare meeting materials tomorrow at 3 PM, high priority",
+      "Mark \"Buy milk\" as completed",
+      "List all my habits"
+    ],
+    "hostKind": "local",
+    "platforms": [
+      "macos",
+      "linux",
+      "windows"
+    ],
+    "mcpOverrides": {
+      "ticktick": {
+        "displayName": "TickTick",
+        "description": "TickTick task manager integration: query, create and complete tasks, manage lists, habits and focus records"
+      }
+    }
+  },
+  "mcpServers": {
+    "ticktick": {
+      "command": "sh",
+      "args": ["./bin/ticktick-mcp"],
+      "cwd": "./"
+    }
+  }
+}
